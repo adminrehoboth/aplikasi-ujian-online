@@ -1191,6 +1191,7 @@ font-weight: 600;
       // 2. Ambil data dari Google Script API
    // Ambil data dari Google Script API
 // Ambil data dari Google Script API
+ // Ambil data dari Google Script API secara utuh dan aman
   fetch(GOOGLE_SCRIPT_URL + "?action=getInitialData")
     .then(response => response.json())
     .then(data => {
@@ -1200,12 +1201,11 @@ font-weight: 600;
       
       console.log("Data berhasil dimuat dari Google Sheets:", data);
       
-      // 2. MASUKKAN DATA KE DROPDOWN UTAMA
+      // 2. Masukkan data ke Dropdown Utama jika fungsi dan datanya tersedia
       if (data.tingkat && typeof populateLevels === "function") {
         populateLevels(data.tingkat);
       }
       
-      // Jika fungsi fillSelect tersedia, isi dropdown Kelas & Mapel awal
       if (typeof fillSelect === "function") {
         if (data.kelas) fillSelect('kelasSelect', data.kelas, '-- Pilih Kelas --');
         if (data.mapel) fillSelect('mapelSelect', data.mapel, '-- Pilih Mata Pelajaran --');
@@ -1213,6 +1213,8 @@ font-weight: 600;
     })
     .catch(error => {
       console.error("Gagal memuat data:", error);
+      const loadingEl = document.getElementById("loading") || document.getElementById("loadingOverlay");
+      if (loadingEl) loadingEl.style.display = "none";
       alert("Gagal terhubung ke database!");
     });
 
