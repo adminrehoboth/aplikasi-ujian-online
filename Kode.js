@@ -1,39 +1,13 @@
 // Code.gs (Updated with Monitoring & Account Lock)
 const SPREADSHEET_ID = '1__EzshGr1VrjGfTcCxrnpmV-1UoMa8-Reu2CkNydpbU';
 
-function doGet(e) {
-  // 1. JIKA DIMINTA DATA OLEH FRONTEND
-  // Perbaikan: gunakan pengecekan aman agar tidak error saat diakses tanpa parameter
-  if (e && e.parameter && e.parameter.action === 'getInitialData') {
-    try {
-      // Mengambil data dinamis langsung dari fungsi helper Anda
-      let dataAwal = {
-        tingkat: getLevels(),
-        kelas: ["A", "B", "C", "D"], // Bisa disesuaikan atau dibuat dinamis jika ada polanya
-        mapel: getSubjectsForLevel("X") // Contoh default awal, atau sesuaikan dengan kebutuhan frontend
-      };
-      
-      return ContentService.createTextOutput(JSON.stringify(dataAwal))
-                           .setMimeType(ContentService.MimeType.JSON);
-    } catch (err) {
-      return ContentService.createTextOutput(JSON.stringify({ error: err.toString() }))
-                           .setMimeType(ContentService.MimeType.JSON);
-    }
-  }
-
-  // 2. TAMPILAN UTAMA WEBSITE
+function doGet(e){
   return HtmlService.createTemplateFromFile('index')
     .evaluate()
     .setTitle('EXAM PORTAL')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport','width=device-width, initial-scale=1');
 }
 
-  // 2. TAMPILAN UTAMA WEBSITE
-  return HtmlService.createTemplateFromFile('index')
-    .evaluate()
-    .setTitle('EXAM PORTAL')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
-}
 /* ---------- Utility ---------- */
 function _open() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
