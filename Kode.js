@@ -1,13 +1,32 @@
 // Code.gs (Updated with Monitoring & Account Lock)
 const SPREADSHEET_ID = '1__EzshGr1VrjGfTcCxrnpmV-1UoMa8-Reu2CkNydpbU';
 
-function doGet(e){
+function doGet(e) {
+  // 1. JIKA DIMINTA DATA OLEH FRONTEND (Mencegah Loading Berputar)
+  if (e && e.parameter && e.parameter.action === 'getInitialData') {
+    try {
+      // Ambil data langsung dari fungsi pencari data Sheets Anda yang sudah ada
+      // Di sini saya buatkan struktur standarnya:
+      let dataAwal = {
+        tingkat: ["X", "XI", "XII"], 
+        kelas: ["A", "B", "C"],
+        mapel: ["Matematika", "Bahasa Indonesia"]
+      };
+      
+      return ContentService.createTextOutput(JSON.stringify(dataAwal))
+        .setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      return ContentService.createTextOutput(JSON.stringify({ error: err.toString() }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+
+  // 2. TAMPILAN UTAMA WEBSITE
   return HtmlService.createTemplateFromFile('index')
     .evaluate()
     .setTitle('EXAM PORTAL')
-    .addMetaTag('viewport','width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
-
 /* ---------- Utility ---------- */
 function _open() {
   return SpreadsheetApp.openById(SPREADSHEET_ID);
