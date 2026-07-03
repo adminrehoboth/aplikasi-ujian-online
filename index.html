@@ -1184,28 +1184,31 @@ font-weight: 600;
     let examStarted = false;
     let adminName = '';
 
-    document.addEventListener("DOMContentLoaded", function() {
-  // Ganti dengan URL Web App Google Script yang Anda salin di Langkah 1
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwpKs7tyG2_7Hc7_NXZS9GyM_gNFk0itSLlqTvueJabqqjhbuPVSr1NHFUY5E3xOO39_A/exec";
-
-  // Ambil data dari Google Script API
-  fetch(GOOGLE_SCRIPT_URL + "?action=getInitialData")
-    .then(response => response.json())
-    .then(data => {
-      // 1. Matikan animasi loading setelah data didapat
-      document.getElementById("loading").style.display = "none"; // Sesuaikan ID elemen loading Anda
-      
-      // 2. Masukkan data ke dalam Dropdown (Tingkat, Kelas, Mapel)
-      // Contoh mengisi select option:
-      console.log("Data berhasil dimuat dari Google Sheets:", data);
-      
-      // Tulis kode Anda untuk memasukkan data ke dropdown di sini...
-    })
-    .catch(error => {
-      console.error("Gagal memuat data:", error);
-      alert("Gagal terhubung ke database!");
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. PASTE URL yang baru saja Anda salin dari Langkah 2 di bawah ini:
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzThfTRS_dGCIXlESsNYapxVQ0uxWZ2IKEQkG_GeZGzDYlVJTX3odImwi2TN1DG_lKzAg/exec"; 
+    
+      // 2. Ambil data dari Google Script API
+      fetch(GOOGLE_SCRIPT_URL + "?action=getInitialData")
+        .then(response => {
+          if (!response.ok) throw new Error('Network response was not ok');
+          return response.json();
+        })
+        .then(data => {
+          // Matikan loading overlay setelah data berhasil didapat
+          if (document.getElementById("loadingOverlay")) {
+            document.getElementById("loadingOverlay").style.display = "none";
+          }
+          console.log("Data sukses dimuat:", data);
+          
+          // Panggil fungsi bawaan aplikasi Anda untuk merender data ke dropdown jika ada
+          // Contoh: initUI(data);
+        })
+        .catch(error => {
+          console.error("Gagal memuat data:", error);
+          alert("Gagal terhubung ke database!");
+        });
     });
-});
 
     function showLoading(show){
       document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
