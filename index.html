@@ -1184,58 +1184,28 @@ font-weight: 600;
     let examStarted = false;
     let adminName = '';
 
-    document.addEventListener('DOMContentLoaded', function(){
-      showLoading(true);
-      google.script.run.withSuccessHandler(initUI).getLogoAndTitles();
-      google.script.run.withSuccessHandler(populateLevels).getLevels();
-      showLoading(false);
+    document.addEventListener("DOMContentLoaded", function() {
+  // Ganti dengan URL Web App Google Script yang Anda salin di Langkah 1
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwzsm3GyJRq2vTxgS7P-JIgSeTNbqDMXi7yJydcvI2k8jdFUNF4JN2JKM6TZRLMLIGP7Q/exec";
 
-      // role toggler
-      document.getElementById('roleSelect').addEventListener('change', function(){
-        const r = this.value;
-        if(r === 'siswa'){
-          document.getElementById('formSiswa').style.display = '';
-          document.getElementById('formAdmin').style.display = 'none';
-        } else {
-          document.getElementById('formSiswa').style.display = 'none';
-          document.getElementById('formAdmin').style.display = '';
-        }
-      });
-
-      // tingkat change
-      document.getElementById('tingkatSelect').addEventListener('change', function(){
-        const t = this.value;
-        if(!t) return;
-        showLoading(true);
-        google.script.run.withSuccessHandler(function(classes){
-          fillSelect('kelasSelect', classes, '-- Pilih Kelas --');
-          showLoading(false);
-        }).getClassesForLevel(t);
-
-        google.script.run.withSuccessHandler(function(subjects){
-          fillSelect('mataSelect', subjects, '-- Pilih Mata Pelajaran --');
-        }).getSubjectsForLevel(t);
-      });
-
-      // buttons
-      document.getElementById('loginSiswaBtn').addEventListener('click', onLoginSiswa);
-      document.getElementById('loginAdminBtn').addEventListener('click', onLoginAdmin);
-      document.getElementById('mulaiUjianBtn').addEventListener('click', onMulaiUjian);
-      document.getElementById('tokenSubmitBtn').addEventListener('click', submitToken);
-      document.getElementById('logoutBtn').addEventListener('click', logoutToLogin);
-      document.getElementById('logoutAdminBtn').addEventListener('click', logoutToLogin);
-      document.getElementById('finishBtn').addEventListener('click', finishExam);
-
-      // admin UI events
-      document.getElementById('hamburgerBtn').addEventListener('click', toggleSidebar);
-      document.getElementById('menuDashboard').addEventListener('click', showDashboard);
-      document.getElementById('menuDataPeserta').addEventListener('click', showDataPeserta);
-      document.getElementById('menuDataSoal').addEventListener('click', showDataSoal);
-
-      // Save modals
-      document.getElementById('savePesertaBtn').addEventListener('click', savePesertaEdit);
-      document.getElementById('saveSoalBtn').addEventListener('click', saveSoalEdit);
+  // Ambil data dari Google Script API
+  fetch(GOOGLE_SCRIPT_URL + "?action=getInitialData")
+    .then(response => response.json())
+    .then(data => {
+      // 1. Matikan animasi loading setelah data didapat
+      document.getElementById("loading").style.display = "none"; // Sesuaikan ID elemen loading Anda
+      
+      // 2. Masukkan data ke dalam Dropdown (Tingkat, Kelas, Mapel)
+      // Contoh mengisi select option:
+      console.log("Data berhasil dimuat dari Google Sheets:", data);
+      
+      // Tulis kode Anda untuk memasukkan data ke dropdown di sini...
+    })
+    .catch(error => {
+      console.error("Gagal memuat data:", error);
+      alert("Gagal terhubung ke database!");
     });
+});;
 
     function showLoading(show){
       document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
