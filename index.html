@@ -1190,31 +1190,31 @@ font-weight: 600;
     
       // 2. Ambil data dari Google Script API
    // Ambil data dari Google Script API
-fetch(GOOGLE_SCRIPT_URL + "?action=getInitialData")
-  .then(response => response.json())
-  .then(data => {
-    // 1. Matikan animasi loading setelah data didapat
-    // (Gunakan ID overlay yang sesuai dengan HTML Anda, misalnya 'loadingOverlay')
-    let loadingEl = document.getElementById("loadingOverlay") || document.getElementById("loading");
-    if (loadingEl) loadingEl.style.display = "none";
-    
-    console.log("Data berhasil dimuat dari Google Sheets:", data);
-    
-    // 2. MASUKKAN DATA KE DROPDOWN
-    if (data.tingkat) {
-      populateLevels(data.tingkat);
-    }
-    if (data.kelas) {
-      fillSelect('kelasSelect', data.kelas, '-- Pilih Kelas --');
-    }
-    if (data.mapel) {
-      fillSelect('mapelSelect', data.mapel, '-- Pilih Mata Pelajaran --');
-    }
-  })
-  .catch(error => {
-    console.error("Gagal memuat data:", error);
-    alert("Gagal terhubung ke database!");
-  });
+// Ambil data dari Google Script API
+  fetch(GOOGLE_SCRIPT_URL + "?action=getInitialData")
+    .then(response => response.json())
+    .then(data => {
+      // 1. Matikan animasi loading setelah data didapat
+      const loadingEl = document.getElementById("loading") || document.getElementById("loadingOverlay");
+      if (loadingEl) loadingEl.style.display = "none";
+      
+      console.log("Data berhasil dimuat dari Google Sheets:", data);
+      
+      // 2. MASUKKAN DATA KE DROPDOWN UTAMA
+      if (data.tingkat && typeof populateLevels === "function") {
+        populateLevels(data.tingkat);
+      }
+      
+      // Jika fungsi fillSelect tersedia, isi dropdown Kelas & Mapel awal
+      if (typeof fillSelect === "function") {
+        if (data.kelas) fillSelect('kelasSelect', data.kelas, '-- Pilih Kelas --');
+        if (data.mapel) fillSelect('mapelSelect', data.mapel, '-- Pilih Mata Pelajaran --');
+      }
+    })
+    .catch(error => {
+      console.error("Gagal memuat data:", error);
+      alert("Gagal terhubung ke database!");
+    });
 
     function showLoading(show){
       document.getElementById('loadingOverlay').style.display = show ? 'flex' : 'none';
